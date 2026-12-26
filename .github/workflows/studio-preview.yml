@@ -1,0 +1,42 @@
+name: AgentLens studio preview
+on:
+  push:
+    paths: ["studio/**", ".github/workflows/studio-preview.yml"]
+  pull_request:
+    paths: ["studio/**", ".github/workflows/studio-preview.yml"]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node studio/test-import.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agentlens-studio
+          path: studio/index.html
+  promptfoo-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Replay local extractive outputs (expected two assertion failures)
+        working-directory: studio
+        env:
+          PROMPTFOO_DISABLE_TELEMETRY: "1"
+        run: |
+          rc=0
+          npx --yes promptfoo@0.128.0 eval -c promptfoo.config.json -o promptfoo-results.json --no-share --no-cache || rc=$?
+          if [ "$rc" -ne 0 ] && [ "$rc" -ne 100 ]; then exit "$rc"; fi
+          node -e 'const r=require("./promptfoo-results.json").results.results; if(r.length!==12 || r.filter(x=>x.success===true).length!==10 || r.some(x=>x.error)) process.exit(1)'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: promptfoo-replay
+          path: studio/promptfoo-results.json

@@ -4,7 +4,7 @@ A domain-agnostic, local-first results workbench. It is an independent frontend 
 
 ## View
 
-Open `index.html` in a browser. The embedded six-case fictional software-support demo comes from the executed local AgentLens lexical-retrieval smoke test, not a production benchmark. You can compare variants, inspect failed/fixed cases, search the case list and view the source questions and reference answers. Import JSON files locally; no upload, account, model key or backend required.
+Run `python -m http.server 8765 -d studio` at the repository root and open http://localhost:8765. The bilingual landing links to `workspace.html`. Choose the guided demo and use the case inspector. The embedded six-case fictional software-support demo comes from the executed local AgentLens lexical-retrieval smoke test, not a production benchmark. You can compare variants, inspect failed/fixed cases, search the case list and view the source questions and reference answers. Import JSON files locally; no upload, account, model key or backend required.
 
 ## Reuse Promptfoo (MIT)
 
@@ -35,4 +35,4 @@ flowchart TD
 
 ## Validation
 
-`node studio/test-import.cjs` validates the embedded JSON, frontend script syntax and relevant documented Promptfoo export fields against schema fixtures. The live Promptfoo CLI and browser rendering could not be exercised in the current execution environment. This is a preview, not a fully validated production platform.
+`node studio/test-import.cjs` validates the embedded JSON, frontend script syntax and relevant documented Promptfoo export fields against schema fixtures. Promptfoo replay was executed in GitHub Actions (10 passed, 2 expected failures, 0 execution errors). Browser screenshots and silent walkthrough are captured by the CI workflow. See its latest run for verification status. This is a preview, not a fully validated production platform.

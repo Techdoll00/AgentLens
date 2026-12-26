@@ -1,0 +1,114 @@
+{
+  "description": "AgentLens / fictional creative software support \u00b7 replay of actual local extractive run",
+  "prompts": [
+    {
+      "raw": "{{baseline}}",
+      "label": "Baseline"
+    },
+    {
+      "raw": "{{candidate}}",
+      "label": "Candidate"
+    }
+  ],
+  "providers": [
+    "echo"
+  ],
+  "tests": [
+    {
+      "description": "01 mesh export supported format",
+      "vars": {
+        "case_id": "01",
+        "question": "mesh export supported format",
+        "expected": "GLB",
+        "baseline": "GLB",
+        "candidate": "GLB"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "GLB"
+        }
+      ]
+    },
+    {
+      "description": "02 revert edit history action",
+      "vars": {
+        "case_id": "02",
+        "question": "revert edit history action",
+        "expected": "Ctrl+Z",
+        "baseline": "Ctrl+Z",
+        "candidate": "Ctrl+Z"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "Ctrl+Z"
+        }
+      ]
+    },
+    {
+      "description": "03 surface texture resolution",
+      "vars": {
+        "case_id": "03",
+        "question": "surface texture resolution",
+        "expected": "2048 pixels",
+        "baseline": "2048 pixels",
+        "candidate": "2048 pixels"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "2048 pixels"
+        }
+      ]
+    },
+    {
+      "description": "04 viewport preview image resolution",
+      "vars": {
+        "case_id": "04",
+        "question": "viewport preview image resolution",
+        "expected": "720 pixels",
+        "baseline": "720 pixels",
+        "candidate": "720 pixels"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "720 pixels"
+        }
+      ]
+    },
+    {
+      "description": "05 business use permission",
+      "vars": {
+        "case_id": "05",
+        "question": "business use permission",
+        "expected": "Allowed",
+        "baseline": "Monthly invoice",
+        "candidate": "Allowed"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "Allowed"
+        }
+      ]
+    },
+    {
+      "description": "06 recover account password",
+      "vars": {
+        "case_id": "06",
+        "question": "recover account password",
+        "expected": "Email link",
+        "baseline": "Contact support",
+        "candidate": "Email link"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "Email link"
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 name: AgentLens studio preview
 on:
   push:
-    paths: ["studio/**", ".github/workflows/studio-preview.yml"]
+    branches: [rag-eval-v2-preview]
+    paths: ["studio/**", "!studio/media/**", ".github/workflows/studio-preview.yml"]
   pull_request:
     paths: ["studio/**", ".github/workflows/studio-preview.yml"]
 permissions:
@@ -11,19 +12,40 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - run: node studio/test-import.cjs
+      - run: npm install --no-save playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Test the actual browser experience and capture media
+        run: |
+          python -m http.server 8765 -d studio >/tmp/agentlens-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break; sleep 1; done
+          node studio/capture.cjs
+          ffmpeg -y -i studio/media/walkthrough.webm -an -c:v libx264 -pix_fmt yuv420p -movflags +faststart studio/media/walkthrough.mp4
+          rm studio/media/walkthrough.webm
       - uses: actions/upload-artifact@v4
         with:
           name: agentlens-studio
-          path: studio/index.html
+          path: |
+            studio/index.html
+            studio/workspace.html
+            studio/demo-report.json
+            studio/media/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-media
+          path: studio/media/
   promptfoo-replay:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -34,9 +56,32 @@ jobs:
         run: |
           rc=0
           npx --yes promptfoo@0.128.0 eval -c promptfoo.config.json -o promptfoo-results.json --no-share --no-cache || rc=$?
-          if [ "$rc" -ne 0 ] && [ "$rc" -ne 100 ]; then exit "$rc"; fi
-          node -e 'const r=require("./promptfoo-results.json").results.results; if(r.length!==12 || r.filter(x=>x.success===true).length!==10 || r.some(x=>x.error)) process.exit(1)'
+          if [ "$rc" -ne 0 ] && [ "$rc" -ne 100 ] && [ "$rc" -ne 1 ]; then exit "$rc"; fi
+          node -e 'const out=require("./promptfoo-results.json");const r=out.results.results;const s=out.results.stats;if(r.length!==12 || r.filter(x=>x.success===true).length!==10 || s.errors!==0) throw Error(JSON.stringify(s))'
       - uses: actions/upload-artifact@v4
         with:
           name: promptfoo-replay
           path: studio/promptfoo-results.json
+  publish-media:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/rag-eval-v2-preview'
+    needs: preview
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: rag-eval-v2-preview
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-media
+          path: studio/media
+      - name: Commit screenshots and silent walkthrough from the exact tested source
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then echo "Branch advanced, skipping stale capture"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add studio/media
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "docs: capture actual studio interface and walkthrough"
+          git push origin HEAD:rag-eval-v2-preview

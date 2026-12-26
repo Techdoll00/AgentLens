@@ -1,0 +1,379 @@
+{
+  "candidate": {
+    "case_count": 6,
+    "passed": 6,
+    "pass_rate": 1.0,
+    "metrics": {
+      "exact_answer": {
+        "mean": 1.0,
+        "n": 6
+      },
+      "mrr_at_k": {
+        "mean": 1.0,
+        "n": 6
+      },
+      "ndcg_at_k": {
+        "mean": 1.0,
+        "n": 6
+      },
+      "precision_at_k": {
+        "mean": 1.0,
+        "n": 6
+      },
+      "recall_at_k": {
+        "mean": 1.0,
+        "n": 6
+      }
+    },
+    "failure_counts": {},
+    "settings": {
+      "k": 1,
+      "min_recall": 1.0,
+      "judge_model": null,
+      "min_semantic": null
+    },
+    "cases": [
+      {
+        "case_id": "01",
+        "pass": true,
+        "failure_signals": [],
+        "scores": {
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_answer": 1.0
+        },
+        "judge": {},
+        "question": "mesh export supported format",
+        "answer": "GLB",
+        "expected_answer": "GLB",
+        "relevant_ids": [
+          "export"
+        ],
+        "retrieved_ids": [
+          "export"
+        ],
+        "latency_ms": null
+      },
+      {
+        "case_id": "02",
+        "pass": true,
+        "failure_signals": [],
+        "scores": {
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_answer": 1.0
+        },
+        "judge": {},
+        "question": "revert edit history action",
+        "answer": "Ctrl+Z",
+        "expected_answer": "Ctrl+Z",
+        "relevant_ids": [
+          "undo"
+        ],
+        "retrieved_ids": [
+          "undo"
+        ],
+        "latency_ms": null
+      },
+      {
+        "case_id": "03",
+        "pass": true,
+        "failure_signals": [],
+        "scores": {
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_answer": 1.0
+        },
+        "judge": {},
+        "question": "surface texture resolution",
+        "answer": "2048 pixels",
+        "expected_answer": "2048 pixels",
+        "relevant_ids": [
+          "materials"
+        ],
+        "retrieved_ids": [
+          "materials"
+        ],
+        "latency_ms": null
+      },
+      {
+        "case_id": "04",
+        "pass": true,
+        "failure_signals": [],
+        "scores": {
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_answer": 1.0
+        },
+        "judge": {},
+        "question": "viewport preview image resolution",
+        "answer": "720 pixels",
+        "expected_answer": "720 pixels",
+        "relevant_ids": [
+          "preview"
+        ],
+        "retrieved_ids": [
+          "preview"
+        ],
+        "latency_ms": null
+      },
+      {
+        "case_id": "05",
+        "pass": true,
+        "failure_signals": [],
+        "scores": {
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_answer": 1.0
+        },
+        "judge": {},
+        "question": "business use permission",
+        "answer": "Allowed",
+        "expected_answer": "Allowed",
+        "relevant_ids": [
+          "license"
+        ],
+        "retrieved_ids": [
+          "license"
+        ],
+        "latency_ms": null
+      },
+      {
+        "case_id": "06",
+        "pass": true,
+        "failure_signals": [],
+        "scores": {
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_answer": 1.0
+        },
+        "judge": {},
+        "question": "recover account password",
+        "answer": "Email link",
+        "expected_answer": "Email link",
+        "relevant_ids": [
+          "account"
+        ],
+        "retrieved_ids": [
+          "account"
+        ],
+        "latency_ms": null
+      }
+    ]
+  },
+  "baseline": {
+    "case_count": 6,
+    "passed": 4,
+    "pass_rate": 0.6666666666666666,
+    "metrics": {
+      "exact_answer": {
+        "mean": 0.6666666666666666,
+        "n": 6
+      },
+      "mrr_at_k": {
+        "mean": 0.6666666666666666,
+        "n": 6
+      },
+      "ndcg_at_k": {
+        "mean": 0.6666666666666666,
+        "n": 6
+      },
+      "precision_at_k": {
+        "mean": 0.6666666666666666,
+        "n": 6
+      },
+      "recall_at_k": {
+        "mean": 0.6666666666666666,
+        "n": 6
+      }
+    },
+    "failure_counts": {
+      "retrieval_coverage": 2,
+      "exact_answer_mismatch": 2
+    },
+    "settings": {
+      "k": 1,
+      "min_recall": 1.0,
+      "judge_model": null,
+      "min_semantic": null
+    },
+    "cases": [
+      {
+        "case_id": "01",
+        "pass": true,
+        "failure_signals": [],
+        "scores": {
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_answer": 1.0
+        },
+        "judge": {},
+        "question": "mesh export supported format",
+        "answer": "GLB",
+        "expected_answer": "GLB",
+        "relevant_ids": [
+          "export"
+        ],
+        "retrieved_ids": [
+          "export"
+        ],
+        "latency_ms": null
+      },
+      {
+        "case_id": "02",
+        "pass": true,
+        "failure_signals": [],
+        "scores": {
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_answer": 1.0
+        },
+        "judge": {},
+        "question": "revert edit history action",
+        "answer": "Ctrl+Z",
+        "expected_answer": "Ctrl+Z",
+        "relevant_ids": [
+          "undo"
+        ],
+        "retrieved_ids": [
+          "undo"
+        ],
+        "latency_ms": null
+      },
+      {
+        "case_id": "03",
+        "pass": true,
+        "failure_signals": [],
+        "scores": {
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_answer": 1.0
+        },
+        "judge": {},
+        "question": "surface texture resolution",
+        "answer": "2048 pixels",
+        "expected_answer": "2048 pixels",
+        "relevant_ids": [
+          "materials"
+        ],
+        "retrieved_ids": [
+          "materials"
+        ],
+        "latency_ms": null
+      },
+      {
+        "case_id": "04",
+        "pass": true,
+        "failure_signals": [],
+        "scores": {
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_answer": 1.0
+        },
+        "judge": {},
+        "question": "viewport preview image resolution",
+        "answer": "720 pixels",
+        "expected_answer": "720 pixels",
+        "relevant_ids": [
+          "preview"
+        ],
+        "retrieved_ids": [
+          "preview"
+        ],
+        "latency_ms": null
+      },
+      {
+        "case_id": "05",
+        "pass": false,
+        "failure_signals": [
+          "retrieval_coverage",
+          "exact_answer_mismatch"
+        ],
+        "scores": {
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr_at_k": 0.0,
+          "ndcg_at_k": 0.0,
+          "exact_answer": 0.0
+        },
+        "judge": {},
+        "question": "business use permission",
+        "answer": "Monthly invoice",
+        "expected_answer": "Allowed",
+        "relevant_ids": [
+          "license"
+        ],
+        "retrieved_ids": [
+          "billing"
+        ],
+        "latency_ms": null
+      },
+      {
+        "case_id": "06",
+        "pass": false,
+        "failure_signals": [
+          "retrieval_coverage",
+          "exact_answer_mismatch"
+        ],
+        "scores": {
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr_at_k": 0.0,
+          "ndcg_at_k": 0.0,
+          "exact_answer": 0.0
+        },
+        "judge": {},
+        "question": "recover account password",
+        "answer": "Contact support",
+        "expected_answer": "Email link",
+        "relevant_ids": [
+          "account"
+        ],
+        "retrieved_ids": [
+          "backup"
+        ],
+        "latency_ms": null
+      }
+    ]
+  },
+  "comparison": {
+    "regressions": [],
+    "fixes": [
+      "05",
+      "06"
+    ],
+    "pass_rate_delta": 0.33333333333333337,
+    "metric_deltas": {
+      "exact_answer": 0.33333333333333337,
+      "mrr_at_k": 0.33333333333333337,
+      "ndcg_at_k": 0.33333333333333337,
+      "precision_at_k": 0.33333333333333337,
+      "recall_at_k": 0.33333333333333337
+    }
+  },
+  "gate": {
+    "passed": true,
+    "min_pass_rate": 1.0,
+    "allow_regressions": false
+  }
+}

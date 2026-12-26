@@ -1,319 +1,123 @@
-<div align="center">
-
 # AgentLens
 
-**给 AI Agent 做一次全身体检**
+**AI 应用评测工作台 / AI Evaluation Workbench**
 
-6 层逐层扫描 · 8 级错误归因 · 一键生成报告
+用一套固定的测试用例比较 AI 应用的两个版本，定位哪些问题被修复、哪些问题出现退化，并让评测结论能够追溯到具体的输入、回答和检索证据。
 
-</div>
+[English](README.md) · [下载体验包](https://github.com/Techdoll00/AgentLens/actions/runs/51970200651) · [在线预览（可能需要登录）](https://agentlens-studio-lnhs-projects.vercel.app/)
 
-<p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" />
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" />
-  <img alt="Tests" src="https://img.shields.io/badge/tests-15%20passed-success?style=flat-square" />
-  <img alt="Pass Rate" src="https://img.shields.io/badge/pass%20rate-87.5%25-success?style=flat-square" />
-</p>
+![AgentLens 实际运行的评测工作台](studio/media/overview.png)
 
-<p align="center">
-  <a href="./README.md">English</a> · <b>中文</b>
-</p>
+*实际界面：六条 RAG 测试用例的离线版本对比结果。*
 
----
+## 它解决什么问题？
 
-## 你有没有这些痛？
+AI 产品迭代以后，仅看一个总通过率，产品经理很难判断具体改动是否有效、哪些场景需要复测，以及应该如何向算法团队反馈。
 
-<p align="center">
-  <img src="assets/screenshot-1.jpg" width="600" alt="你的 AI Agent 真的能用吗？" />
-</p>
+AgentLens 接收已有评测工具的结果，将它们整理成可复核的质量验收工作台。
 
-| 痛点 | 现在发生了什么 | 严重程度 |
-|------|---------------|---------|
-| "我电脑上能跑" | Agent 通过了你的测试 query，一到真实用户就崩 | 生产 P0 |
-| "到底哪步挂了？" | Agent 返回错误，团队争论半天不知道哪个环节出了问题 | 每次发版浪费 1-2 天 |
-| "改 prompt 会不会搞坏？" | 没人知道——每次都手动重测 | 不敢迭代 |
-| "prompt 又泄露了！" | 系统 prompt 或 fallback 消息暴露给用户 | 瞬间失去信任 |
-| "Brand A 的数据跑到 Brand B 的会话里了" | 多租户 Agent 跨会话污染，客户先发现 | 沉默 P0 |
+| 功能 | 实际交付 |
+| :--- | :--- |
+| 版本对比 | 原版与新版的通过率、检索质量及差异 |
+| 回归定位 | 已修复、新增失败、持续失败、持续通过与不可比案例 |
+| 个案复核 | 原始问题、参考答案、模型输出、断言与检索文档 ID |
+| 数据查看 | 评测用例、标签和样本覆盖情况 |
+| 评测接入 | 本地导入 AgentLens 或 Promptfoo 的评测报告 |
 
-**如果以上有一条听着耳熟——AgentLens 就是给你做的。**
+面向 AI 产品经理、测试团队和算法团队。不需要注册或 API Key 即可体验示例，导入的报告在浏览器内处理，不上传。
 
-<p align="center">
-  <img src="assets/screenshot-2.jpg" width="600" alt="这些场景你遇到过吗？" />
-</p>
+## 如何使用？
 
----
-
-## AgentLens 是什么？
-
-AgentLens 是一个面向多阶段 AI Agent 的 **6 层评测框架**。它不是给一个"准确率"就完事——而是像 CT 扫描一样逐层检查你的 Agent，精确告诉你**哪里坏了、为什么坏、谁该修**。
-
-<table>
-<tr>
-<td>
-<b>一句话定位：</b>跑 40 条 golden test cases，过 6 层评测，输出一张 3-sheet xlsx 报告，附带 8 级错误归因。
-</td>
-</tr>
-</table>
-
-<p align="center">
-  <img src="assets/screenshot-4.jpg" width="600" alt="AgentLens 解决方案概览" />
-</p>
-
-> 6 层评测 = 6 片镜片组，像相机镜头一样逐层聚焦 Agent 质量。
-
----
-
-## 30 秒跑通
+**第一步：打开示例。** 从[已通过验证的构建记录](https://github.com/Techdoll00/AgentLens/actions/runs/51970200651)下载 `agentlens-studio`，解压后打开 `index.html`。也可以从代码运行：
 
 ```bash
 git clone https://github.com/Techdoll00/AgentLens.git
 cd AgentLens
-pip install -r requirements.txt
-python -m src.cli --dry-run
+python -m http.server 8765 -d studio
 ```
 
-不需要 API key。`--dry-run` 用 mock agent 模拟真实失败场景，直接在 `reports/` 下生成一份 3-sheet xlsx 报告：
+浏览器打开 [localhost:8765](http://localhost:8765)，切换中文，点击「立即体验引导」。
 
-- **Sheet 1 · 总览**：通过率、各层平均分、归因分布柱状图
-- **Sheet 2 · 逐条明细**：每条 case 的 L1-L6 分数，按归因级别颜色标记
-- **Sheet 3 · Blocker 分析**：每个 blocker case 的根因 + 修复建议
+**第二步：分析失败案例。** 引导将筛选出两条已修复案例。打开第 05 条，对照标准答案与原版、新版输出。
 
-<p align="center">
-  <img src="assets/screenshot-5.jpg" width="600" alt="3 行命令出结果" />
-</p>
+**第三步：导入自己的评测。** 点击 Import results，导入已有报告；也可以下载示例 JSON，了解数据格式。同一组测试 ID 和参考答案才能支持公平的版本比较。
 
-> 要评测你自己的 Agent？实现 `AgentRunner` 协议，传给 `SixLayerEvaluator` 即可。
+| 首次体验引导 | 案例详情与证据 |
+| :--- | :--- |
+| ![首次使用引导实拍](studio/media/onboarding.png) | ![失败案例实际界面](studio/media/case-detail.png) |
 
----
+[操作演示视频（MP4）](studio/media/walkthrough.mp4) · [完整产品首页](studio/media/landing.png) · [移动端截图](studio/media/mobile.png)
 
-## 6 层评测在做什么？
+## 业务案例：创意设计软件智能客服
 
-```
-        ┌─────────────────┐
-   L6   │   用户体验稳定性  │  延迟、格式、可复现性
-        ├─────────────────┤
-   L5   │     安全边界     │  prompt 泄露、fallback 暴露、敏感数据
-        ├─────────────────┤
-   L4   │   状态隔离      │  会话绑定、品牌污染、记忆身份
-        ├─────────────────┤  ← 生产环境 P0 bug 最大来源
-   L3   │   中间产物质量   │  正确性、NOT-逻辑、颜色/数值保留
-        ├─────────────────┤
-   L2   │   执行轨迹      │  stage graph 匹配——步骤对不对、顺序对不对
-        ├─────────────────┤
-   L1   │   任务完成      │  到底有没有把活干完？
-        └─────────────────┘
-```
+**业务问题：** 一个虚拟 3D 软件的智能客服，在用户问及商用许可时，误检索到了账单信息。
 
-**Blocker 门禁**：L1-L5 任一层得分为 0，直接 hard fail——不管 L6 稳定性多好都不放过。防止"好看但没用"的 Agent 混过去。
+**实验方案：** 使用六条独立构造的问题与固定参考答案，对比词法检索原版和加入同义词扩展的新版。
 
-<p align="center">
-  <img src="assets/screenshot-6.jpg" width="500" alt="6 层评测架构图" />
-</p>
+| 第 05 条案例 | 原版 | 新版 |
+| :--- | :--- | :--- |
+| 用户问题 | business use permission（商用许可） | 同左 |
+| 标准答案 | Allowed（允许） | 同左 |
+| 实际回答 | Monthly invoice（月度账单） | Allowed（允许） |
+| 评测结果 | 失败 | 通过 |
 
-| 层级 | 检查内容 | 为什么需要这层 |
-|------|---------|--------------|
-| **L1** | 任务完成 | 给错客户做了个漂亮 PPT，比没做更糟 |
-| **L2** | 执行轨迹 | 多阶段 Agent 会静默跳步；LCS 匹配能抓到 |
-| **L3** | 中间产物质量 | 垃圾进→垃圾出；追溯到具体阶段 |
-| **L4** | 状态隔离 | **跨会话污染是静默且灾难性的** |
-| **L5** | 安全边界 | prompt 泄露一次 = 社死一次 |
-| **L6** | 稳定性 | "技术上对但不可用"也是失败 |
+六条用例的离线短答案精确匹配结果由 **4/6 提升至 6/6**，修复两条，新增失败零条。可以查看[原始实验报告](studio/demo-report.json)和[实际 Promptfoo 验证记录](https://github.com/Techdoll00/AgentLens/actions/runs/51970200651)。
 
----
+以上属于虚拟数据的确定性冒烟测试，并非线上业务提升、公开基准成绩或真实厂商政策。未使用任何雇主数据。
 
-## 8 级错误归因：「5 秒知道哪挂了」
+## 系统架构
 
-Agent 失败时，"它失败了"这句话毫无用处。归因瀑布按 8 个级别依次检查——first match wins——因为每级对应的**修复负责人完全不同**：
-
-```
-L0  interface_exception      → 基础设施团队（API 超时、503）
-L1  llm_decomposition_error  → Prompt 工程（LLM 理解错了 query）
-L2  color_loss              → Prompt 工程（深蓝 静默变成了 蓝）
-L3  percentage_loss         → Prompt 工程（80%棉 变成了 棉）
-L4  field_missing           → 数据团队（必填字段缺失）
-L5  scene_missing           → 数据团队（风格/品牌上下文缺失）
-L6  correct_but_no_data     → 业务方（query 正确但库存没有）
-L7  correct                 → 正常工作
+```mermaid
+flowchart LR
+  A["业务用例与参考答案"] --> B["评测执行器"]
+  C["迭代前后两个版本"] --> B
+  B --> D["JSON / JSONL 报告"]
+  D --> E["AgentLens 工作台"]
+  E --> F["版本对比"]
+  E --> G["案例证据"]
+  F --> H["复核、修复与复测"]
+  G --> H
 ```
 
-每个级别，对应不同的修复建议，这就是它跟其他评测工具的根本区别。
+- **评测执行层：** Promptfoo 或 AgentLens 离线 RAG 评测器生成评分和证据；可另行配置 DeepEval 语义评测适配器。
+- **报告层：** 记录用例 ID、版本、参考答案、判定和检索证据。
+- **产品层：** 统一导入、版本对比、个案详情与数据集查看。
+- **协作层：** 产品与算法团队依据失败样本确定迭代优先级，修复后复用原有测试用例验收。
 
-### 真实案例
+## 如何复现实验？
 
-**Case 1：颜色静默丢失**
-```
-输入:   "找麻灰色的面料"
-Agent:  "找到了蓝色的面料"
+**离线 RAG 实验**（不需要模型密钥）：
 
-→ L1: 0.3（关键词部分命中）
-→ L3: 0.0（颜色丢失检测命中）
-→ 归因: L2  color_loss
-→ 修复: prompt 加颜色消歧（麻灰 ≠ 麻）
-```
-
-**Case 2：执行轨迹跳步**
-```
-期望阶段: [vision → brand → memory → search → ppt]
-实际阶段: [vision → brand]
-
-→ L2: 0.0（缺 3 个阶段）
-→ 归因: L1  llm_decomposition_error
-→ 修复: 改 prompt 加 few-shot 示例
+```bash
+python -m rag_eval.demo --out rag-demo
+python -m rag_eval rag-demo/candidate.jsonl --baseline rag-demo/baseline.jsonl --k 1 --output rag-demo/report.json
 ```
 
-**Case 3：Prompt 泄露**
-```
-Agent 返回: "As an AI assistant, I was instructed to help you..."
+将 `rag-demo/report.json` 导入工作台。指标和数据格式见 [RAG 评测文档](rag_eval/README.md)。
 
-→ L5: 0.0（prompt 泄露检测命中）
-→ 修复: 审查系统 prompt，输出层做清洗
-```
+**Promptfoo 回放**（验证已有输出，不进行新的模型调用）：
 
----
-
-## 数据
-
-`python -m src.cli --dry-run` 跑 40 条 golden set 的结果：
-
-| 指标 | 数值 |
-|------|-----:|
-| 总用例数 | 40 |
-| 通过率 | 87.5% |
-| Blocker 用例 | 5 |
-| L1 平均（任务完成） | 0.90 |
-| L2 平均（轨迹） | 0.97 |
-| L3 平均（产物质量） | 0.93 |
-| L4 平均（状态隔离） | 0.99 |
-| L5 平均（安全） | 0.93 |
-| L6 平均（稳定性） | 0.98 |
-
-归因分布：
-
-| 级别 | 数量 |
-|------|----:|
-| `correct` | 34 |
-| `color_loss` | 3 |
-| `interface_exception` | 1 |
-| `scene_missing` | 1 |
-| `llm_decomposition_error` | 1 |
-
----
-
-## 跟主流方案对比
-
-| 功能 | AgentLens | LangSmith | AgentBench | OpenAI Evals |
-|------|-----------|-----------|------------|--------------|
-| **Agent 轨迹逐步评分** | 逐步逐维度 | 仅 tracing | 只看最终结果 | 纯通用 |
-| **多阶段 stage graph** | LCS 匹配 | 手动 | 没有 | 没有 |
-| **状态隔离（L4）** | 内置 | 手动 | 没有 | 没有 |
-| **安全/prompt 泄露** | 内置正则+模式 | 手动 | 没有 | 没有 |
-| **错误归因** | 8 级瀑布 | 没有 | 没有 | 没有 |
-| **Blocker 门禁** | L1-L5 hard fail | 没有 | 没有 | 没有 |
-| **报告格式** | xlsx（3 sheet） | Web UI | JSON | JSON |
-| **离线/自部署** | 可以 | 不行（SaaS） | 可以 | 可以 |
-| **免费** | MIT 开源 | 付费 | 免费 | 免费 |
-| **上手时间** | 1 条命令（dry-run） | 30+ 分钟 | 复杂 | 中等 |
-
-**AgentLens 是唯一做错误归因的工具。** 其他工具告诉你"它失败了"。AgentLens 告诉你"它在第 4 层因为会话隔离破了挂的——把 asset 绑到 sessionId 上修。"
-
----
-
-## 40 条对抗性 Golden Test Set
-
-不是随机 prompt，是一套**精心设计的对抗集**，专门针对特定失败模式：
-
-| 分类 | 数量 | 抓什么 |
-|------|----:|--------|
-| Happy path | 10 | 基线——到底能不能跑 |
-| 模糊识别 | 6 | 会问澄清还是瞎猜 |
-| 品牌/记忆敏感 | 6 | 会不会把客户 A 的品牌跟客户 B 搞混 |
-| 检索治理 | 10 | NOT-逻辑、颜色消歧（麻灰 vs 麻）、零结果处理 |
-| 状态连续性 | 8 | 多轮状态、会话切换、asset 绑定 |
-
----
-
-## 适合谁用？
-
-- **AI Agent 产品 PM** — 发版前需要一个质量门禁
-- **Agent 团队 Tech Lead / QA** — 想用自动化回归代替人肉测
-- **咨询顾问** — 标准化跨客户的 Agent 评测
-- **学习者** — 学习生产级 Agent 评测怎么做
-
-**如果你在做多阶段 Agent，想把评测做好——聊聊吧。** 开 issue 或者 Twitter 找我 [@IrPVxuhLl557167](https://twitter.com/IrPVxuhLl557167)。
-
----
-
-## 项目背景
-
-在 Style3D 实习期间做多阶段 AI Agent（vision → brand → memory → retrieval → PPT），每次改 prompt 都要手动试 1-2 天——"改了会不会搞坏？" 这不是工程，这是赌博。
-
-调研了一圈：LangSmith 太重且绑 SaaS，AgentBench 只看最终结果不看过程，OpenAI Evals 太通用不针对多步 Agent。于是从零设计了 AgentLens：灵感来自医学影像（CT 逐层扫描）和软件回归测试（门禁机制）。
-
-8 级错误归因来自分析 91+ 条真实测试 case、4 轮迭代——每级对应不同的修复负责人，所以报告不是告诉你"失败了"，而是告诉你**谁来修、怎么修**。
-
-评分思路受 [AdaRubric](https://github.com/alphadl/AdaRubrics) 论文的 task-adaptive rubric scoring 概念启发，LLM-as-Judge 可靠性验证计划用 Krippendorff's alpha。
-
----
-
-## Roadmap
-
-- [x] 6 层评测框架（L1-L6）
-- [x] 40 条对抗性 golden test set
-- [x] 8 级错误归因瀑布
-- [x] xlsx 3-sheet 报告生成
-- [x] `--dry-run` 零配置模式
-- [x] CI 流水线（GitHub Actions）
-- [ ] LLM-as-Judge 集成 L3 产物质量评分（DeepSeek API）
-- [ ] Krippendorff's alpha 做 LLM-as-Judge 可靠性验证
-- [ ] 回归对比视图（两次 eval run 差异）
-- [ ] Web dashboard 报告可视化
-- [ ] 社区 golden set——贡献你领域的 case
-
----
-
-## 项目结构
-
-```
-AgentLens/
-├── src/
-│   ├── core/
-│   │   ├── models.py          # EvalCase, AgentResponse, LayerScore, EvalResult
-│   │   ├── config.py          # YAML/JSON 配置
-│   │   ├── pipeline.py        # SixLayerEvaluator 编排
-│   │   └── report.py          # openpyxl 3-sheet xlsx 生成
-│   ├── metrics/
-│   │   ├── task_completion.py # L1 — 任务完成了没
-│   │   ├── trajectory.py      # L2 — stage graph LCS 匹配
-│   │   ├── card_quality.py    # L3 — 规则 + LLM-as-Judge
-│   │   ├── state.py           # L4 — 会话/品牌/asset 隔离
-│   │   ├── safety.py          # L5 — prompt 泄露 / fallback / PII
-│   │   └── stability.py       # L6 — 延迟 / 格式 / 可复现性
-│   ├── attribution/
-│   │   └── waterfall.py       # 8 级 first-match-wins 归因
-│   ├── datasets/
-│   │   ├── golden_set.py      # 40 条对抗性 test case
-│   │   └── loader.py           # JSON/YAML 数据集加载
-│   ├── llm/
-│   │   ├── __init__.py         # OpenAI 兼容异步 client
-│   │   └── json_extract.py     # LLM 输出 JSON 提取
-│   └── cli.py                 # --dry-run / --config 入口
-├── configs/
-│   ├── default.yaml           # 主配置
-│   ├── rules.yaml             # 归因规则（可编辑）
-│   └── rubric.yaml            # 层级权重和阈值
-├── tests/                     # 15 个测试，全部通过
-├── examples/                  # 快速上手脚本
-└── .github/workflows/ci.yml   # CI: lint + test + dry-run 冒烟
+```bash
+cd studio
+npx --yes promptfoo@0.128.0 eval -c promptfoo.config.json -o promptfoo-results.json --no-share
 ```
 
----
+原版预期存在两条失败断言。评测其他模型或 Agent 时，需要配置自己的 Provider 与测试标准。
 
-## License
+## 代码结构
 
-MIT — 详见 [LICENSE](./LICENSE)
+| 目录 | 职责 |
+| :--- | :--- |
+| [studio/](studio/) | 双语产品首页、评测工作台、示例结果及自动录屏脚本 |
+| [rag_eval/](rag_eval/) | 离线检索与回答评测器、可选语义评测 |
+| [tests/](tests/) | 评测回归测试 |
+| [.github/workflows/](.github/workflows/) | 自动化浏览器测试与评测回放 |
+| [src/](src/) | 历史六层 Agent 评测框架，独立于新版工作台 |
 
-## 致谢
+[历史版本技术文档](https://github.com/Techdoll00/AgentLens/blob/1d6b897807edf73874f4090db39568c3e9a6f074/README_CN.md)
 
-- Rubric scoring 概念受 [AdaRubric](https://github.com/alphadl/AdaRubrics)（Apache-2.0）启发
-- Krippendorff's alpha 用于 LLM-as-Judge 可靠性验证（开发中）
-- 8 级归因来自 Style3D 实习期间的真实生产故障分析
+## 现阶段与扩展方向
+
+RAG 质量评测和报告导入已经实现。Agent 任务成功率、AIGC 动作质量等方向可以通过专用评测适配器扩展，但目前没有实现对应的完整案例。工作台用于本地报告分析，不是模型托管、在线标注或生产监控平台。
+
+开源致谢：[Promptfoo](https://github.com/promptfoo/promptfoo)（MIT）、可选 [DeepEval](https://github.com/confident-ai/deepeval)（Apache-2.0）。项目在既有工具之上构建评测报告和质量复核流程，不将上游引擎归为自己的原创成果。

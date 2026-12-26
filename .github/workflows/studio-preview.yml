@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   preview:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,7 +40,7 @@ jobs:
           name: studio-media
           path: studio/media/
   promptfoo-replay:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -65,7 +65,7 @@ jobs:
   publish-media:
     if: github.event_name == 'push' && github.ref == 'refs/heads/rag-eval-v2-preview'
     needs: preview
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:

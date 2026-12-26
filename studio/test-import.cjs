@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const html = fs.readFileSync(__dirname + '/index.html','utf8');
+const html = fs.readFileSync(__dirname + '/workspace.html','utf8');
 const js = html.match(/<script>\s*([\s\S]+?)<\/script>/)[1];
 new vm.Script(js); // syntax validation
 const body = js.slice(js.indexOf('function normalize(raw)'),js.indexOf('let data,filter'));

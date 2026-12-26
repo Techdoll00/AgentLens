@@ -1,0 +1,27 @@
+name: RAG gate preview
+on:
+  push:
+    paths: ["rag_eval/**", "tests/test_rag_eval_v2.py", ".github/workflows/rag-gate.yml"]
+  pull_request:
+    paths: ["rag_eval/**", "tests/test_rag_eval_v2.py", ".github/workflows/rag-gate.yml"]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests -p test_rag_eval_v2.py
+      - run: |
+          python -m rag_eval.demo --out rag-demo
+          python -m rag_eval rag-demo/candidate.jsonl --baseline rag-demo/baseline.jsonl --k 1 --output rag-demo/report.json
+          python -m rag_eval.report rag-demo/report.json --out rag-demo/report.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-rag-report
+          path: |
+            rag-demo/report.json
+            rag-demo/report.html
